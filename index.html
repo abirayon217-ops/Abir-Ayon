@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abir Ferdous Ayon — Investigative & Data Journalist | Media Researcher | Filmmaker</title>
+  <meta name="description" content="Portfolio of Abir Ferdous Ayon — Data & Investigative Journalist at The Daily Star, Media Researcher (University of Dhaka), and Award-Winning Independent Filmmaker." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Clean Sans), JetBrains Mono (Data Monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: {
+              50: '#FAF9F6',
+              100: '#F4F1EA',
+              200: '#E7E2D6',
+              800: '#1C1B18',
+              900: '#12110F',
+            },
+            crimson: {
+              600: '#B91C1C',
+              700: '#991B1B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Editorial Grid Background Pattern */
+    .editorial-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(120, 113, 108, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120, 113, 108, 0.08) 1px, transparent 1px);
+    }
+    .dark .editorial-grid {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 113, 108, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(120, 113, 108, 0.55);
+    }
+
+    /* Flourish iframe responsive aspect container */
+    .flourish-frame-container {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .flourish-frame-container {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper-50 text-stone-900 dark:bg-paper-900 dark:text-stone-100 font-sans antialiased selection:bg-crimson-600 selection:text-white transition-colors duration-300">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Editorial Masthead / Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-paper-50/90 dark:bg-paper-900/90 border-b border-stone-200 dark:border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Masthead -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <span class="w-8 h-8 rounded-lg bg-stone-900 dark:bg-stone-100 text-paper-50 dark:text-stone-900 font-serif font-bold text-lg flex items-center justify-center tracking-tighter group-hover:bg-crimson-600 group-hover:text-white transition-colors">
+            A
+          </span>
+          <div class="flex flex-col">
+            <span class="font-serif font-semibold text-base sm:text-lg leading-none tracking-tight">Abir Ferdous Ayon</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-stone-500 dark:text-stone-400 mt-0.5">Dhaka • Journalism • Film</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600 dark:text-stone-300">
+          <a href="#journalism" class="hover:text-crimson-600 dark:hover:text-crimson-400 transition-colors">Data & Reporting</a>
+          <a href="#filmmaking" class="hover:text-crimson-600 dark:hover:text-crimson-400 transition-colors">Film & Music</a>
+          <a href="#press" class="hover:text-crimson-600 dark:hover:text-crimson-400 transition-colors">Press</a>
+          <a href="#research" class="hover:text-crimson-600 dark:hover:text-crimson-400 transition-colors">Research</a>
+          <a href="#credentials" class="hover:text-crimson-600 dark:hover:text-crimson-400 transition-colors">CV & Awards</a>
+          <a href="#contact" class="hover:text-crimson-600 dark:hover:text-crimson-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Theme Toggle & Author Profile -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 transition-colors">
+            <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+          </button>
+          <a href="https://www.thedailystar.net/author/abir-ayon" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold tracking-wide hover:bg-crimson-600 dark:hover:bg-crimson-600 dark:hover:text-white transition-colors">
+            <span>The Daily Star</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 dark:border-stone-800 bg-paper-50 dark:bg-paper-900 px-4 py-4 space-y-2">
+      <a href="#journalism" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800">Data & Investigative Reporting</a>
+      <a href="#filmmaking" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800">Filmmaking, Screenplays & Music</a>
+      <a href="#press" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800">Featured In & Press Coverage</a>
+      <a href="#research" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800">Academic Research</a>
+      <a href="#credentials" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800">Experience, Education & Awards</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-stone-100 dark:hover:bg-stone-800">Contact & References</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top">
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative editorial-grid border-b border-stone-200 dark:border-stone-800 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-8 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-paper-100 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-xs font-mono text-stone-700 dark:text-stone-300">
+              <span class="w-2 h-2 rounded-full bg-crimson-600 animate-pulse"></span>
+              <span>Research & Data Analysis Desk — The Daily Star</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] text-stone-900 dark:text-stone-50">
+              Abir Ferdous Ayon
+            </h1>
+
+            <p class="font-mono text-xs sm:text-sm uppercase tracking-wider text-crimson-700 dark:text-red-400 font-semibold">
+              Investigative &amp; Data Journalist &nbsp;|&nbsp; Media Researcher &nbsp;|&nbsp; Independent Filmmaker
+            </p>
+
+            <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 leading-relaxed max-w-3xl">
+              Graduate in Mass Communication and Journalism from the <strong class="font-semibold text-stone-900 dark:text-white">University of Dhaka</strong> (MSS CGPA 3.75, BSS CGPA 3.69) combining open-source intelligence (OSINT), public dataset mapping, and investigative reporting with scholarly media research and award-winning narrative filmmaking.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#journalism" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-sm font-semibold hover:bg-crimson-600 dark:hover:bg-crimson-600 dark:hover:text-white transition-all shadow-sm">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Explore Data &amp; Work</span>
+              </a>
+              <a href="https://www.thedailystar.net/author/abir-ayon" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm font-semibold hover:border-crimson-600 dark:hover:border-red-400 transition-all">
+                <i class="fa-regular fa-newspaper"></i>
+                <span>Read Daily Star Articles</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800 text-sm font-medium transition-colors">
+                <span>Contact</span>
+                <i class="fa-solid fa-arrow-down text-xs"></i>
+              </a>
+            </div>
+
+            <!-- Key Highlights Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-stone-200 dark:border-stone-800">
+              <div>
+                <div class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">32+</div>
+                <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Published Interactive Visuals</div>
+              </div>
+              <div>
+                <div class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">GIJN</div>
+                <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Top 4 Investigative Story (Jan '26)</div>
+              </div>
+              <div>
+                <div class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">3.75</div>
+                <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">MSS CGPA, Univ. of Dhaka</div>
+              </div>
+              <div>
+                <div class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">4×</div>
+                <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Film &amp; Screenplay Awards</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Profile Card -->
+          <div class="lg:col-span-4">
+            <div class="rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 p-6 shadow-sm space-y-5">
+              <div class="flex items-center justify-between border-b border-stone-100 dark:border-stone-700 pb-4">
+                <span class="font-mono text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400">Dossier // Profile</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] font-medium">Dhaka, BD</span>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="flex items-start gap-3">
+                  <i class="fa-solid fa-building-columns text-stone-400 mt-1 w-4 text-center"></i>
+                  <div>
+                    <div class="font-medium text-stone-900 dark:text-stone-100">University of Dhaka</div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400">MSS &amp; BSS in Mass Communication &amp; Journalism</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i class="fa-solid fa-magnifying-glass-chart text-stone-400 mt-1 w-4 text-center"></i>
+                  <div>
+                    <div class="font-medium text-stone-900 dark:text-stone-100">OSINT &amp; Data Journalism</div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400">Disinformation tracking, Flourish, Datawrapper</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i class="fa-solid fa-clapperboard text-stone-400 mt-1 w-4 text-center"></i>
+                  <div>
+                    <div class="font-medium text-stone-900 dark:text-stone-100">Narrative Cinema &amp; Writing</div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400">Director of <em>Off The Record</em> (BUP Champion '26)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-stone-100 dark:border-stone-700 space-y-2.5 text-xs">
+                <a href="mailto:abirayon217@gmail.com" class="flex items-center justify-between p-2.5 rounded-xl bg-paper-50 dark:bg-stone-900/70 hover:bg-stone-100 dark:hover:bg-stone-900 transition-colors">
+                  <span class="flex items-center gap-2 font-mono text-stone-700 dark:text-stone-300">
+                    <i class="fa-regular fa-envelope text-crimson-600"></i>
+                    abirayon217@gmail.com
+                  </span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-stone-400"></i>
+                </a>
+                <a href="https://linkedin.com/in/abir-ayon-719927390" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-paper-50 dark:bg-stone-900/70 hover:bg-stone-100 dark:hover:bg-stone-900 transition-colors">
+                  <span class="flex items-center gap-2 font-mono text-stone-700 dark:text-stone-300">
+                    <i class="fa-brands fa-linkedin text-blue-600"></i>
+                    linkedin.com/in/abir-ayon
+                  </span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-stone-400"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INVESTIGATIVE REPORTING & INTERACTIVE DATA VISUALIZATIONS -->
+    <section id="journalism" class="py-16 sm:py-24 border-b border-stone-200 dark:border-stone-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-widest text-crimson-600 dark:text-red-400 font-semibold">01 // Data &amp; Investigative Desk</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 dark:text-white">
+              Investigative Reporting &amp; Interactive Visuals
+            </h2>
+            <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400">
+              Data-driven stories, open-source disinformation investigations (including tracking 700+ coordinated actors), and 32 interactive Flourish visualizations published in <em>The Daily Star</em>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://www.thedailystar.net/author/abir-ayon" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-crimson-600 text-white text-sm font-medium hover:bg-crimson-700 transition-colors shadow-sm">
+              <i class="fa-solid fa-newspaper"></i>
+              <span>The Daily Star Author Archive</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Investigative Milestone Banner -->
+        <div class="rounded-2xl bg-paper-100 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-700 dark:text-amber-400 font-semibold">
+              <i class="fa-solid fa-award"></i>
+              <span>Global Investigative Journalism Network (GIJN) Recognition • January 2026</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-stone-900 dark:text-white">
+              Selected Among Top Four Notable Investigative Stories of the Month
+            </h3>
+            <p class="text-sm text-stone-600 dark:text-stone-300 max-w-3xl">
+              Recognized globally by GIJN for open-source digital investigation into coordinated social media networks and political disinformation actors, alongside rigorous fact-checking protocols at <em>The Daily Star</em>.
+            </p>
+          </div>
+          <a href="https://www.thedailystar.net/author/abir-ayon" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-xs font-semibold hover:border-crimson-600 transition-colors">
+            <span>View Published Byline</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <!-- Interactive Flourish Stage (Live Previewer) -->
+        <div class="rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 overflow-hidden shadow-sm">
+          <div class="p-4 sm:p-5 border-b border-stone-200 dark:border-stone-700 bg-paper-100/70 dark:bg-stone-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-crimson-600/10 text-crimson-600 dark:text-red-400 flex items-center justify-center">
+                <i class="fa-solid fa-chart-area"></i>
+              </span>
+              <div>
+                <div class="font-semibold text-sm text-stone-900 dark:text-white" id="active-chart-title">
+                  Interactive Visualization #01 — ID: 30259793
+                </div>
+                <div class="text-xs text-stone-500 dark:text-stone-400 font-mono">
+                  Published in The Daily Star • Powered by Flourish Studio
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="prev-chart-btn" class="px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-medium hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors">
+                <i class="fa-solid fa-chevron-left mr-1"></i> Prev
+              </button>
+              <button id="next-chart-btn" class="px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-medium hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors">
+                Next <i class="fa-solid fa-chevron-right ml-1"></i>
+              </button>
+              <a id="active-chart-external" href="https://public.flourish.studio/visualisation/30259793/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:bg-crimson-600 dark:hover:bg-crimson-600 dark:hover:text-white transition-colors">
+                <span>Full Screen</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Live Iframe Container with Loading State -->
+          <div class="flourish-frame-container bg-white relative">
+            <div id="iframe-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-paper-50 dark:bg-stone-900 z-10 transition-opacity duration-300">
+              <div class="w-8 h-8 border-2 border-crimson-600 border-t-transparent rounded-full animate-spin mb-3"></div>
+              <p class="text-xs font-mono text-stone-500 dark:text-stone-400">Loading interactive Flourish visualization...</p>
+            </div>
+            <iframe
+              id="flourish-stage-iframe"
+              src="https://public.flourish.studio/visualisation/30259793/embed"
+              title="The Daily Star Interactive Visualization"
+              class="w-full h-full border-0"
+              loading="lazy"
+              sandbox="allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+            ></iframe>
+          </div>
+
+          <!-- Featured 8 Quick-Switch Tabs -->
+          <div class="p-4 sm:p-5 border-t border-stone-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900/40">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs uppercase tracking-wider text-stone-500 dark:text-stone-400">Featured Interactive Charts (Click to Load Above)</span>
+              <span class="text-xs text-stone-400 font-mono" id="chart-counter">1 of 32</span>
+            </div>
+            <div id="featured-charts-bar" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Archive of All 32 Flourish Visualizations -->
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-stone-900 dark:text-white">
+                Complete Interactive Visualization Archive (All 32 Charts)
+              </h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400">
+                Select any visualization ID to preview in the interactive stage above or open directly on Flourish Studio.
+              </p>
+            </div>
+            <button id="toggle-archive-btn" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-semibold hover:border-crimson-600 transition-colors">
+              <i class="fa-solid fa-grid-2"></i>
+              <span id="toggle-archive-text">Show All 32 Visualizations</span>
+            </button>
+          </div>
+
+          <div id="all-charts-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. FILMMAKING, SCREENWRITING & MUSIC VIDEOS -->
+    <section id="filmmaking" class="py-16 sm:py-24 border-b border-stone-200 dark:border-stone-800 bg-paper-100/50 dark:bg-stone-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        
+        <!-- Section Header & Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-widest text-crimson-600 dark:text-red-400 font-semibold">02 // Cinema, Screenplays &amp; Music</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 dark:text-white">
+              Independent Filmmaking &amp; Creative Direction
+            </h2>
+            <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400">
+              Narrative short films, festival-winning screenplays, and music video direction &amp; songwriting across Dhaka and international independent film circuits.
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
+            <button data-film-filter="all" class="film-filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 transition-colors">
+              All Works (6)
+            </button>
+            <button data-film-filter="films" class="film-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors">
+              Short Films
+            </button>
+            <button data-film-filter="screenplay" class="film-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors">
+              Screenplays
+            </button>
+            <button data-film-filter="music" class="film-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors">
+              Music Videos &amp; Lyrics
+            </button>
+          </div>
+        </div>
+
+        <!-- Creative Works Grid -->
+        <div id="creative-works-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Card 1: Short Film 1 (Off The Record) -->
+          <article data-category="films" class="creative-card rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-stone-900 via-stone-800 to-crimson-900 p-6 flex flex-col justify-between relative">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 border border-amber-400/30 font-mono text-[11px] font-semibold">
+                    <i class="fa-solid fa-trophy mr-1"></i> Champion • BUP Film Fest 2026
+                  </span>
+                  <span class="text-white/60 text-xs font-mono">SHORT FILM</span>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-white">Off The Record</h3>
+                  <p class="text-xs text-stone-300 mt-1">Writer &amp; Director • Produced by DUJA</p>
+                </div>
+              </div>
+              <div class="p-6 space-y-3">
+                <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Awarded Best Short Film Champion at BUP Film Fest (2026). Produced by the Dhaka University Journalists' Association (DUJA), exploring journalistic ethics and behind-the-scenes truth.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <a href="https://drive.google.com/file/d/1jaXMOrGr5G8YAkpFfsp5KcS41s5l9K41/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:bg-crimson-600 dark:hover:bg-crimson-600 dark:hover:text-white transition-colors">
+                <i class="fa-solid fa-play"></i>
+                <span>Watch Short Film (Google Drive)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Short Film 2 -->
+          <article data-category="films" class="creative-card rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-slate-900 via-stone-800 to-stone-700 p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/10 text-stone-200 font-mono text-[11px]">
+                    <i class="fa-solid fa-film mr-1"></i> Festival Selection
+                  </span>
+                  <span class="text-white/60 text-xs font-mono">SHORT FILM</span>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-white">Independent Short Film II</h3>
+                  <p class="text-xs text-stone-300 mt-1">Screenplay &amp; Direction • Abir Ferdous Ayon</p>
+                </div>
+              </div>
+              <div class="p-6 space-y-3">
+                <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Showcased across national and international film festivals including Footprint Film Festival (New Delhi), Dhaka International Mobile Film Festival, and SWIFF USA (Honorable Mention).
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <a href="https://drive.google.com/file/d/1aeRABU7vKSQj-r1LPn8duSbYTgvEEEIW/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:bg-crimson-600 dark:hover:bg-crimson-600 dark:hover:text-white transition-colors">
+                <i class="fa-solid fa-play"></i>
+                <span>Watch Short Film (Google Drive)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Screenplay Archive -->
+          <article data-category="screenplay" class="creative-card rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-amber-950 via-stone-900 to-stone-800 p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 font-mono text-[11px]">
+                    <i class="fa-solid fa-pen-nib mr-1"></i> Best Screenplay (2021, 2022)
+                  </span>
+                  <span class="text-white/60 text-xs font-mono">SCRIPTS</span>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-white">Screenplay Portfolio</h3>
+                  <p class="text-xs text-stone-300 mt-1">Original Scripts &amp; Narrative Treatments</p>
+                </div>
+              </div>
+              <div class="p-6 space-y-3">
+                <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Collection of narrative screenplays, character arcs, and shooting scripts—including two-time Best Screenplay winning works at BUP Film Fest (2021 &amp; 2022).
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <a href="https://drive.google.com/drive/folders/10e_Y0qIfrCE1LAF7OXE6qkBGUnqdTjSl?usp=drive_link" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:bg-crimson-600 dark:hover:bg-crimson-600 dark:hover:text-white transition-colors">
+                <i class="fa-regular fa-folder-open"></i>
+                <span>Open Screenplay Folder</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4: Music Video 1 (YouTube) -->
+          <article data-category="music" class="creative-card rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-red-950 via-stone-900 to-stone-800 p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-200 font-mono text-[11px]">
+                    <i class="fa-brands fa-youtube mr-1"></i> YouTube Release
+                  </span>
+                  <span class="text-white/60 text-xs font-mono">MUSIC &amp; LYRICS</span>
+                </div>
+                <div>
+                  <h3 class="font-serif text-xl font-semibold text-white">Music Video &amp; Songwriting I</h3>
+                  <p class="text-xs text-stone-300 mt-1">Lyricist &amp; Visual Direction</p>
+                </div>
+              </div>
+              <div class="p-6">
+                <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Original songwriting and visual storytelling blending lyrical poetry with atmospheric cinematography.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <a href="https://youtu.be/zfrnIb3dS1w?si=rsXNnqyNaxEwL3vH" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-600 text-stone-900 dark:text-white text-xs font-semibold hover:bg-red-600 hover:border-red-600 hover:text-white transition-colors">
+                <i class="fa-brands fa-youtube text-red-500 group-hover:text-white"></i>
+                <span>Watch on YouTube</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 5: Music Video 2 (Facebook Reel) -->
+          <article data-category="music" class="creative-card rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-blue-950 via-stone-900 to-stone-800 p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-500/20 text-blue-200 font-mono text-[11px]">
+                    <i class="fa-brands fa-facebook mr-1"></i> Social Visual Reel
+                  </span>
+                  <span class="text-white/60 text-xs font-mono">MUSIC &amp; LYRICS</span>
+                </div>
+                <div>
+                  <h3 class="font-serif text-xl font-semibold text-white">Musical Visual Piece (Reel)</h3>
+                  <p class="text-xs text-stone-300 mt-1">Songwriting &amp; Visual Concept</p>
+                </div>
+              </div>
+              <div class="p-6">
+                <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Short-form musical narrative piece crafted for digital audiences, combining original lyrics and visual framing.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <a href="https://www.facebook.com/reel/1221582412145029" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-600 text-stone-900 dark:text-white text-xs font-semibold hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-colors">
+                <i class="fa-brands fa-facebook text-blue-500"></i>
+                <span>Watch Facebook Reel</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 6: Music Video 3 (YouTube) -->
+          <article data-category="music" class="creative-card rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-emerald-950 via-stone-900 to-stone-800 p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-200 font-mono text-[11px]">
+                    <i class="fa-brands fa-youtube mr-1"></i> YouTube Release
+                  </span>
+                  <span class="text-white/60 text-xs font-mono">MUSIC &amp; LYRICS</span>
+                </div>
+                <div>
+                  <h3 class="font-serif text-xl font-semibold text-white">Music Video &amp; Songwriting II</h3>
+                  <p class="text-xs text-stone-300 mt-1">Lyricist &amp; Creative Direction</p>
+                </div>
+              </div>
+              <div class="p-6">
+                <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Independent musical collaboration featuring original Bengali songwriting and visual direction.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <a href="https://youtu.be/eNg7i3_ghDw?si=-7q64-P_kGHv6lDk" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-600 text-stone-900 dark:text-white text-xs font-semibold hover:bg-red-600 hover:border-red-600 hover:text-white transition-colors">
+                <i class="fa-brands fa-youtube text-red-500"></i>
+                <span>Watch on YouTube</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.5 FEATURED IN & PRESS COVERAGE -->
+    <section id="press" class="py-16 sm:py-24 border-b border-stone-200 dark:border-stone-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-widest text-crimson-600 dark:text-red-400 font-semibold">03 // Media Spotlight</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 dark:text-white">
+              Featured In &amp; Press Coverage
+            </h2>
+            <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400">
+              National newspaper features and campus press coverage highlighting his filmmaking achievements and journalism commentary.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-paper-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono text-xs text-stone-600 dark:text-stone-300">
+            <i class="fa-regular fa-newspaper text-crimson-600"></i>
+            <span>3 National Media Features</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Press Card 1: TBS Graduates -->
+          <article class="group rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-crimson-600/60 dark:hover:border-red-400/60 transition-all">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 border-b border-stone-100 dark:border-stone-700 pb-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-crimson-700 dark:text-red-400">
+                  TBS Graduates
+                </span>
+                <span class="font-mono text-[11px] text-stone-500 dark:text-stone-400">Sep 29, 2026</span>
+              </div>
+              <div class="space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 font-mono text-[11px] font-medium">
+                  The Business Standard • Film Fest
+                </span>
+                <h3 class="font-serif text-xl font-semibold text-stone-900 dark:text-white leading-snug group-hover:text-crimson-600 dark:group-hover:text-red-400 transition-colors">
+                  “BUP Film Fest 2026 draws the curtains after two days of celebrating young cinematic voices”
+                </h3>
+                <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Media coverage highlighting his short film <em>Off The Record</em> winning Champion in the Short Film segment at BUP Film Fest 2026.
+                </p>
+              </div>
+            </div>
+            <div class="pt-5 mt-5 border-t border-stone-100 dark:border-stone-700">
+              <a href="https://tbsgraduates.net/campus/bup-film-fest-2026-draws-the-curtains-after-two-days-of-celebrating-young-cinematic-voices/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full text-xs font-semibold text-stone-900 dark:text-stone-100 group-hover:text-crimson-600 dark:group-hover:text-red-400 transition-colors">
+                <span>Read Feature on TBS Graduates</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Press Card 2: Kaler Kantho -->
+          <article class="group rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-crimson-600/60 dark:hover:border-red-400/60 transition-all">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 border-b border-stone-100 dark:border-stone-700 pb-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-crimson-700 dark:text-red-400">
+                  Kaler Kantho
+                </span>
+                <span class="font-mono text-[11px] text-stone-500 dark:text-stone-400">Sep 29, 2026</span>
+              </div>
+              <div class="space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 font-mono text-[11px] font-medium">
+                  National Daily • Campus Online
+                </span>
+                <h3 class="font-serif text-xl font-semibold text-stone-900 dark:text-white leading-snug group-hover:text-crimson-600 dark:group-hover:text-red-400 transition-colors">
+                  “বিইউপি ফিল্ম ফেস্টে চ্যাম্পিয়ন ডুজা নির্মিত শর্টফিল্ম ‘অফ দ্য রেকর্ড’”
+                </h3>
+                <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  National press coverage celebrating his DUJA-produced short film <em>Off The Record</em> winning Champion at BUP Film Fest 2026.
+                </p>
+              </div>
+            </div>
+            <div class="pt-5 mt-5 border-t border-stone-100 dark:border-stone-700">
+              <a href="https://www.kalerkantho.com/online/campus-online/2026/09/29/1745914" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full text-xs font-semibold text-stone-900 dark:text-stone-100 group-hover:text-crimson-600 dark:group-hover:text-red-400 transition-colors">
+                <span>Read Article on Kaler Kantho</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Press Card 3: The Financial Express -->
+          <article class="group rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-crimson-600/60 dark:hover:border-red-400/60 transition-all">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 border-b border-stone-100 dark:border-stone-700 pb-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-crimson-700 dark:text-red-400">
+                  The Financial Express
+                </span>
+                <span class="font-mono text-[11px] text-stone-500 dark:text-stone-400">Education Feature</span>
+              </div>
+              <div class="space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 font-mono text-[11px] font-medium">
+                  University of Dhaka • Perspective
+                </span>
+                <h3 class="font-serif text-xl font-semibold text-stone-900 dark:text-white leading-snug group-hover:text-crimson-600 dark:group-hover:text-red-400 transition-colors">
+                  “Why choose journalism as an undergrad study discipline?”
+                </h3>
+                <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  Featured as a Mass Communication and Journalism student at the University of Dhaka discussing the academic and career prospects of studying journalism.
+                </p>
+              </div>
+            </div>
+            <div class="pt-5 mt-5 border-t border-stone-100 dark:border-stone-700">
+              <a href="https://thefinancialexpress.com.bd/education/why-choose-journalism-as-an-undergrad-study-discipline-1635362049" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full text-xs font-semibold text-stone-900 dark:text-stone-100 group-hover:text-crimson-600 dark:group-hover:text-red-400 transition-colors">
+                <span>Read Feature on Financial Express</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACADEMIC RESEARCH & PUBLICATIONS -->
+    <section id="research" class="py-16 sm:py-24 border-b border-stone-200 dark:border-stone-800 bg-paper-100/50 dark:bg-stone-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        
+        <div class="space-y-2 max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-crimson-600 dark:text-red-400 font-semibold">04 // Scholarly Inquiry</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 dark:text-white">
+            Academic Research &amp; Dissertations
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400">
+            Scholarly investigations into political economy, state film funding, censorship, and digital media impersonation conducted at the University of Dhaka.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Research 1: Conference Paper -->
+          <div class="rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 p-6 sm:p-7 space-y-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-crimson-600/10 text-crimson-700 dark:text-red-400 font-mono text-xs font-semibold">
+                Conference Paper (Accepted)
+              </span>
+              <span class="font-mono text-xs text-stone-500 dark:text-stone-400">Nov 2026</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-stone-900 dark:text-white leading-snug">
+              “Dressed as News: Media Impersonation and Party-Political Narratives in Bangladesh, 2024–2026”
+            </h3>
+            <p class="text-sm text-stone-600 dark:text-stone-300">
+              Accepted for presentation at the <strong>11th Annual Communication and Journalism Educators Network (CJEN) Conference</strong>, Independent University, Bangladesh (IUB).
+            </p>
+            <div class="pt-3 border-t border-stone-100 dark:border-stone-700 flex flex-wrap gap-2 text-xs font-mono text-stone-500 dark:text-stone-400">
+              <span>#MediaImpersonation</span>
+              <span>#Disinformation</span>
+              <span>#PoliticalNarratives</span>
+            </div>
+          </div>
+
+          <!-- Research 2: MSS Thesis -->
+          <div class="rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 p-6 sm:p-7 space-y-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-700 text-stone-800 dark:text-stone-200 font-mono text-xs font-semibold">
+                MSS Thesis • University of Dhaka
+              </span>
+              <span class="font-mono text-xs text-stone-500 dark:text-stone-400">2025</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-stone-900 dark:text-white leading-snug">
+              “The Political Economy of State Film Funding: Constructing Regime Narratives in Bangladesh”
+            </h3>
+            <p class="text-sm text-stone-600 dark:text-stone-300">
+              <strong>Supervisor:</strong> Dr. Md. Abdur Razzaque Khan, Associate Professor, Department of Mass Communication and Journalism, University of Dhaka.
+            </p>
+            <div class="pt-3 border-t border-stone-100 dark:border-stone-700 flex flex-wrap gap-2 text-xs font-mono text-stone-500 dark:text-stone-400">
+              <span>#PoliticalEconomy</span>
+              <span>#StateFilmGrant</span>
+              <span>#BangladeshCinema</span>
+            </div>
+          </div>
+
+          <!-- Research 3: MSS Research Monograph -->
+          <div class="rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 p-6 sm:p-7 space-y-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-700 text-stone-800 dark:text-stone-200 font-mono text-xs font-semibold">
+                MSS Research Monograph (Bangla)
+              </span>
+              <span class="font-mono text-xs text-stone-500 dark:text-stone-400">2025</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-stone-900 dark:text-white leading-snug">
+              “Challenge and Prospects of Student Filmmakers in Zero Budget Filmmaking: Bangladesh Perspective”
+            </h3>
+            <p class="text-sm text-stone-600 dark:text-stone-300">
+              <strong>Supervisor:</strong> Marzia Rahman, Assistant Professor, Department of Mass Communication and Journalism, University of Dhaka.
+            </p>
+            <div class="pt-3 border-t border-stone-100 dark:border-stone-700 flex flex-wrap gap-2 text-xs font-mono text-stone-500 dark:text-stone-400">
+              <span>#IndependentFilm</span>
+              <span>#ZeroBudgetCinema</span>
+              <span>#StudentFilmmakers</span>
+            </div>
+          </div>
+
+          <!-- Research 4: BSS Dissertation -->
+          <div class="rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 p-6 sm:p-7 space-y-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-700 text-stone-800 dark:text-stone-200 font-mono text-xs font-semibold">
+                BSS Undergraduate Dissertation
+              </span>
+              <span class="font-mono text-xs text-stone-500 dark:text-stone-400">2024</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-stone-900 dark:text-white leading-snug">
+              “The Political Economy of Bangladesh Film Censorship: A Case Study of Three Films — <em>Matir Moyna</em>, <em>Mor Thengari</em>, and <em>Shonibar Bikel</em>”
+            </h3>
+            <p class="text-sm text-stone-600 dark:text-stone-300">
+              <strong>Supervisor:</strong> Dr. Md. Abdur Razzaque Khan, Associate Professor, Department of Mass Communication and Journalism, University of Dhaka.
+            </p>
+            <div class="pt-3 border-t border-stone-100 dark:border-stone-700 flex flex-wrap gap-2 text-xs font-mono text-stone-500 dark:text-stone-400">
+              <span>#FilmCensorship</span>
+              <span>#MatirMoyna</span>
+              <span>#ShonibarBikel</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE, EDUCATION, FELLOWSHIPS, AWARDS & SKILLS -->
+    <section id="credentials" class="py-16 sm:py-24 border-b border-stone-200 dark:border-stone-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <div class="space-y-2 max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-crimson-600 dark:text-red-400 font-semibold">05 // Curriculum Vitae</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 dark:text-white">
+            Experience, Education &amp; Honours
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400">
+            Newsroom leadership, academic excellence at the University of Dhaka, specialized fellowships, and international festival recognition.
+          </p>
+        </div>
+
+        <!-- Two-Column Experience & Education -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Left: Professional Media Experience (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+            <h3 class="font-serif text-2xl font-semibold text-stone-900 dark:text-white flex items-center gap-2.5">
+              <i class="fa-solid fa-briefcase text-crimson-600 text-lg"></i>
+              <span>Professional Media Experience</span>
+            </h3>
+
+            <div class="space-y-4">
+              <!-- Role 1 -->
+              <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h4 class="font-semibold text-base text-stone-900 dark:text-white">Research &amp; Data Analysis Intern</h4>
+                  <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-medium">April 2026 – Present</span>
+                </div>
+                <div class="text-sm font-medium text-crimson-600 dark:text-red-400 mb-3">The Daily Star</div>
+                <ul class="text-sm text-stone-600 dark:text-stone-300 space-y-1.5 list-disc list-inside">
+                  <li>Produced data-driven investigative news reports and interactive Flourish visualizations.</li>
+                  <li>Conducted open-source verification (OSINT) and executed rigorous newsroom fact-checking protocols.</li>
+                </ul>
+              </div>
+
+              <!-- Role 2 -->
+              <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h4 class="font-semibold text-base text-stone-900 dark:text-white">Reporting Intern</h4>
+                  <span class="font-mono text-xs text-stone-500 dark:text-stone-400">December 2025 – March 2026</span>
+                </div>
+                <div class="text-sm font-medium text-crimson-600 dark:text-red-400 mb-3">The Daily Star</div>
+                <ul class="text-sm text-stone-600 dark:text-stone-300 space-y-1.5 list-disc list-inside">
+                  <li>Conducted an open-source digital investigation into social media activity of <strong>700 actors</strong> spreading political disinformation.</li>
+                  <li>Produced investigative news reports, open-source verification, and fact-checking dossiers.</li>
+                </ul>
+              </div>
+
+              <!-- Role 3 -->
+              <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h4 class="font-semibold text-base text-stone-900 dark:text-white">Election Monitor</h4>
+                  <span class="font-mono text-xs text-stone-500 dark:text-stone-400">February 2026</span>
+                </div>
+                <div class="text-sm font-medium text-crimson-600 dark:text-red-400 mb-3">Netra News</div>
+                <p class="text-sm text-stone-600 dark:text-stone-300">
+                  Contributed to the <strong>13th National Parliament Election Monitoring Project</strong> through real-time data transcription, verification, and documentation.
+                </p>
+              </div>
+
+              <!-- Role 4 & 5 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5">
+                  <span class="font-mono text-xs text-stone-500 dark:text-stone-400">2020 – Present</span>
+                  <h4 class="font-semibold text-sm text-stone-900 dark:text-white mt-1">Freelance Scriptwriter &amp; Filmmaker</h4>
+                  <p class="text-xs text-stone-600 dark:text-stone-300 mt-2">
+                    Worked on multiple independent film projects as Scriptwriter and Assistant Director.
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5">
+                  <span class="font-mono text-xs text-stone-500 dark:text-stone-400">Byline Contributions</span>
+                  <h4 class="font-semibold text-sm text-stone-900 dark:text-white mt-1">Contributing Writer</h4>
+                  <p class="text-xs text-stone-600 dark:text-stone-300 mt-2">
+                    Skills for Employment Investment Program (SEIP), Roar Media, The Financial Express, and Dainik Bangla.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Education & Fellowships (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            <h3 class="font-serif text-2xl font-semibold text-stone-900 dark:text-white flex items-center gap-2.5">
+              <i class="fa-solid fa-graduation-cap text-crimson-600 text-lg"></i>
+              <span>Academic Qualifications</span>
+            </h3>
+
+            <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5 sm:p-6 space-y-5">
+              <div class="border-b border-stone-100 dark:border-stone-700 pb-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold text-crimson-600 dark:text-red-400">MSS • 2025</span>
+                  <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-700 font-mono text-xs font-semibold">CGPA 3.75 / 4.00</span>
+                </div>
+                <h4 class="font-semibold text-sm text-stone-900 dark:text-white mt-1">Master of Social Sciences in Mass Communication &amp; Journalism</h4>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">University of Dhaka</p>
+              </div>
+
+              <div class="border-b border-stone-100 dark:border-stone-700 pb-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold text-crimson-600 dark:text-red-400">BSS • 2024</span>
+                  <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-700 font-mono text-xs font-semibold">CGPA 3.69 / 4.00</span>
+                </div>
+                <h4 class="font-semibold text-sm text-stone-900 dark:text-white mt-1">Bachelor of Social Sciences in Mass Communication &amp; Journalism</h4>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">University of Dhaka (Prof. Sitara Parvin Awardee)</p>
+              </div>
+
+              <div class="border-b border-stone-100 dark:border-stone-700 pb-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-stone-500 dark:text-stone-400">HSC (Humanities) • 2019</span>
+                  <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-700 font-mono text-xs font-semibold">GPA 5.00 / 5.00</span>
+                </div>
+                <h4 class="font-semibold text-sm text-stone-900 dark:text-white mt-1">Notre Dame College, Dhaka</h4>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-stone-500 dark:text-stone-400">SSC (Science) • 2017</span>
+                  <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-700 font-mono text-xs font-semibold">GPA 5.00 / 5.00</span>
+                </div>
+                <h4 class="font-semibold text-sm text-stone-900 dark:text-white mt-1">Chougachha Govt. Shahadat Pilot Model Secondary School, Jashore</h4>
+              </div>
+            </div>
+
+            <!-- Fellowships & Specialized Training -->
+            <h3 class="font-serif text-xl font-semibold text-stone-900 dark:text-white flex items-center gap-2 pt-2">
+              <i class="fa-solid fa-certificate text-crimson-600 text-base"></i>
+              <span>Fellowships &amp; Training</span>
+            </h3>
+            <div class="space-y-3">
+              <div class="rounded-xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-4">
+                <div class="flex justify-between items-start gap-2">
+                  <h4 class="font-semibold text-xs sm:text-sm text-stone-900 dark:text-white">Data Journalism Fellowship</h4>
+                  <span class="font-mono text-[11px] text-stone-500 shrink-0">Sep–Oct 2025</span>
+                </div>
+                <p class="text-xs text-crimson-600 dark:text-red-400">Media Resources Development Initiative (MRDI)</p>
+                <p class="text-xs text-stone-600 dark:text-stone-400 mt-1">Mastered data journalism pipelines, data tools, and advanced public dataset mapping.</p>
+              </div>
+
+              <div class="rounded-xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-4">
+                <div class="flex justify-between items-start gap-2">
+                  <h4 class="font-semibold text-xs sm:text-sm text-stone-900 dark:text-white">Investigative Journalism Online Course</h4>
+                  <span class="font-mono text-[11px] text-stone-500 shrink-0">Jan 2025</span>
+                </div>
+                <p class="text-xs text-crimson-600 dark:text-red-400">Media Resources Development Initiative (MRDI)</p>
+                <p class="text-xs text-stone-600 dark:text-stone-400 mt-1">Critical investigative methodologies, OSINT verification, and media ethics.</p>
+              </div>
+
+              <div class="rounded-xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-4">
+                <div class="flex justify-between items-start gap-2">
+                  <h4 class="font-semibold text-xs sm:text-sm text-stone-900 dark:text-white">54th Filmmaking Course</h4>
+                  <span class="font-mono text-[11px] text-stone-500 shrink-0">Dec 2020–Mar 2021</span>
+                </div>
+                <p class="text-xs text-crimson-600 dark:text-red-400">Bangladesh Film Institute</p>
+              </div>
+
+              <div class="rounded-xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-4">
+                <div class="flex justify-between items-start gap-2">
+                  <h4 class="font-semibold text-xs sm:text-sm text-stone-900 dark:text-white">Advanced Script Writing Course</h4>
+                  <span class="font-mono text-[11px] text-stone-500 shrink-0">Feb–Apr 2020</span>
+                </div>
+                <p class="text-xs text-crimson-600 dark:text-red-400">Pathshala South Asian Media Institute</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards & Recognitions Grid -->
+        <div class="space-y-5 pt-4">
+          <h3 class="font-serif text-2xl font-semibold text-stone-900 dark:text-white flex items-center gap-2.5">
+            <i class="fa-solid fa-award text-crimson-600 text-lg"></i>
+            <span>Awards, Honours &amp; Festival Showcases</span>
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5">
+              <span class="font-mono text-xs text-amber-600 dark:text-amber-400 font-semibold">Academic Excellence</span>
+              <h4 class="font-semibold text-base text-stone-900 dark:text-white mt-1">Professor Sitara Parvin Award</h4>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mt-1.5">University of Dhaka — Awarded for outstanding academic excellence and top-tier ranking in BSS (Honors) examinations.</p>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5">
+              <span class="font-mono text-xs text-amber-600 dark:text-amber-400 font-semibold">January 2026</span>
+              <h4 class="font-semibold text-base text-stone-900 dark:text-white mt-1">Global Investigative Journalism Feature</h4>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mt-1.5">Global Investigative Journalism Network (GIJN) — Selected as one of the top four notable investigative stories of the month.</p>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5">
+              <span class="font-mono text-xs text-amber-600 dark:text-amber-400 font-semibold">2026 • Best Short Film</span>
+              <h4 class="font-semibold text-base text-stone-900 dark:text-white mt-1">Champion — BUP Film Fest (2026)</h4>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mt-1.5">Awarded for writing and directing <em>Off The Record</em>, produced by the Dhaka University Journalists' Association (DUJA).</p>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5">
+              <span class="font-mono text-xs text-amber-600 dark:text-amber-400 font-semibold">2023 • USA</span>
+              <h4 class="font-semibold text-base text-stone-900 dark:text-white mt-1">Honorable Mention — SWIFF USA</h4>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mt-1.5">Student World Impact Film Festival (SWIFF), United States (2023).</p>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5">
+              <span class="font-mono text-xs text-amber-600 dark:text-amber-400 font-semibold">2021 &amp; 2022 • 2× Winner</span>
+              <h4 class="font-semibold text-base text-stone-900 dark:text-white mt-1">Best Screenplay Winner — BUP Film Fest</h4>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mt-1.5">Consecutive winner of Best Screenplay at Bangladesh University of Professionals (BUP) Film Fest.</p>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-5">
+              <span class="font-mono text-xs text-amber-600 dark:text-amber-400 font-semibold">Official Selections</span>
+              <h4 class="font-semibold text-base text-stone-900 dark:text-white mt-1">International &amp; National Festivals</h4>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mt-1.5">Footprint Film Festival New Delhi (2024), Dhaka Int'l Mobile Film Festival (2024), BISFF (2024), IIUSFF (2023), 6th Hill Film Festival (2024).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership & Technical Methodological Skills -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4">
+          
+          <!-- Leadership & Voluntary -->
+          <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-6 space-y-4">
+            <h3 class="font-serif text-xl font-semibold text-stone-900 dark:text-white flex items-center gap-2">
+              <i class="fa-solid fa-people-group text-crimson-600"></i>
+              <span>Leadership &amp; Voluntary Experience</span>
+            </h3>
+            <ul class="space-y-3 text-sm">
+              <li class="border-b border-stone-100 dark:border-stone-700 pb-3">
+                <div class="flex justify-between font-semibold text-stone-900 dark:text-white">
+                  <span>Organizer &amp; Volunteer — Bangladesh Journalism Conference</span>
+                  <span class="font-mono text-xs text-stone-500">2026</span>
+                </div>
+                <p class="text-xs text-stone-600 dark:text-stone-400 mt-1">Coordinated event logistics, participant registrations, and executive operations during the national journalism conference.</p>
+              </li>
+              <li class="border-b border-stone-100 dark:border-stone-700 pb-3">
+                <div class="flex justify-between font-semibold text-stone-900 dark:text-white">
+                  <span>General Secretary — Shopno Duar (Non-Profit)</span>
+                  <span class="font-mono text-xs text-stone-500">2019–Present</span>
+                </div>
+                <p class="text-xs text-stone-600 dark:text-stone-400 mt-1">Supervise operational strategy, educational campaigns, and voluntary deployment structures.</p>
+              </li>
+              <li class="border-b border-stone-100 dark:border-stone-700 pb-3">
+                <div class="flex justify-between font-semibold text-stone-900 dark:text-white">
+                  <span>Head of Design &amp; Promo — MCJ Ograyon &amp; Nobin Boron</span>
+                  <span class="font-mono text-xs text-stone-500">2024</span>
+                </div>
+                <p class="text-xs text-stone-600 dark:text-stone-400 mt-1">Managed visual identity, layout design, and communication outreach for University of Dhaka's flagship welcome event.</p>
+              </li>
+              <li>
+                <div class="flex justify-between font-semibold text-stone-900 dark:text-white">
+                  <span>Cultural Editor — Notre Dame Writer's Club</span>
+                  <span class="font-mono text-xs text-stone-500">2017–2019</span>
+                </div>
+                <p class="text-xs text-stone-600 dark:text-stone-400 mt-1">Curated and edited literary submissions, wrote articles, and assisted editorial publication of the college magazine.</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Technical & Research Skills -->
+          <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-6 space-y-5">
+            <h3 class="font-serif text-xl font-semibold text-stone-900 dark:text-white flex items-center gap-2">
+              <i class="fa-solid fa-toolbox text-crimson-600"></i>
+              <span>Technical &amp; Methodological Arsenal</span>
+            </h3>
+
+            <div class="space-y-4">
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">Research Methodologies</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-900 text-xs font-medium">Qualitative Content Analysis</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-900 text-xs font-medium">Political Economy Analysis</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-900 text-xs font-medium">Epistemological Frameworks</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-900 text-xs font-medium">Narrative Analysis</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">Data Tools &amp; OSINT</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-crimson-600/10 text-crimson-700 dark:text-red-300 text-xs font-semibold">Flourish Studio</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-crimson-600/10 text-crimson-700 dark:text-red-300 text-xs font-semibold">Datawrapper</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-900 text-xs font-medium">Advanced Data Scraping</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-900 text-xs font-medium">OSINT Fact-Checking Tools</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">Creative Software &amp; Languages</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-900 text-xs font-medium">Adobe Premiere Pro</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-900 text-xs font-medium">Adobe Photoshop</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-900 text-xs font-medium">Canva</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-900 text-xs font-medium">MS Office Suite</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-medium">Bangla (Native)</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-medium">English (Professional)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & REFERENCES -->
+    <section id="contact" class="py-16 sm:py-24 bg-paper-100/50 dark:bg-stone-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Direct Contact Card (6 cols) -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="space-y-2">
+              <span class="font-mono text-xs uppercase tracking-widest text-crimson-600 dark:text-red-400 font-semibold">06 // Correspondence</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 dark:text-white">
+                Get in Touch
+              </h2>
+              <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400">
+                Available for investigative reporting collaborations, data visualization commissions, academic research inquiries, and film/screenwriting projects.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-6 space-y-4">
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-paper-50 dark:bg-stone-900/70">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-location-dot text-crimson-600 w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs text-stone-500">Location</div>
+                    <div class="text-sm font-medium">Polash Building, Mirpur DOHS Gate-2, Dhaka-1216</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-paper-50 dark:bg-stone-900/70">
+                <div class="flex items-center gap-3">
+                  <i class="fa-regular fa-envelope text-crimson-600 w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs text-stone-500">Email</div>
+                    <a href="mailto:abirayon217@gmail.com" class="text-sm font-medium hover:text-crimson-600">abirayon217@gmail.com</a>
+                  </div>
+                </div>
+                <button onclick="copyText('abirayon217@gmail.com', 'Email copied to clipboard')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-mono hover:border-crimson-600 transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-paper-50 dark:bg-stone-900/70">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-phone text-crimson-600 w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs text-stone-500">Phone / WhatsApp</div>
+                    <a href="tel:+8801798018021" class="text-sm font-medium hover:text-crimson-600">+880 1798-018021</a>
+                  </div>
+                </div>
+                <button onclick="copyText('+8801798018021', 'Phone number copied to clipboard')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-mono hover:border-crimson-600 transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <a href="https://linkedin.com/in/abir-ayon-719927390" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:bg-blue-700 dark:hover:bg-blue-500 dark:hover:text-white transition-colors">
+                  <i class="fa-brands fa-linkedin"></i>
+                  <span>LinkedIn Profile</span>
+                </a>
+                <a href="https://www.thedailystar.net/author/abir-ayon" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 rounded-xl border border-stone-300 dark:border-stone-600 text-xs font-semibold hover:border-crimson-600 transition-colors">
+                  <i class="fa-solid fa-newspaper"></i>
+                  <span>The Daily Star</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic & Professional References (6 cols) -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="space-y-2">
+              <span class="font-mono text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400 font-semibold">Endorsements</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-white">
+                Academic &amp; Professional References
+              </h3>
+              <p class="text-sm text-stone-600 dark:text-stone-400">
+                Faculty and editorial supervisors available for verification and academic or newsroom inquiries.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Reference 1 -->
+              <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-6 space-y-2">
+                <span class="font-mono text-xs text-crimson-600 dark:text-red-400 font-semibold">Academic Reference</span>
+                <h4 class="font-serif text-xl font-semibold text-stone-900 dark:text-white">Prof. Robaet Ferdous</h4>
+                <p class="text-sm text-stone-600 dark:text-stone-300">
+                  Professor, Department of Mass Communication and Journalism, University of Dhaka
+                </p>
+                <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono text-stone-500 dark:text-stone-400">
+                  <a href="mailto:robaet.ferdous@gmail.com" class="hover:text-crimson-600"><i class="fa-regular fa-envelope mr-1"></i>robaet.ferdous@gmail.com</a>
+                  <a href="tel:+8801711616972" class="hover:text-crimson-600"><i class="fa-solid fa-phone mr-1"></i>+880 1711-616972</a>
+                </div>
+              </div>
+
+              <!-- Reference 2 -->
+              <div class="rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-6 space-y-2">
+                <span class="font-mono text-xs text-crimson-600 dark:text-red-400 font-semibold">Editorial Reference</span>
+                <h4 class="font-serif text-xl font-semibold text-stone-900 dark:text-white">Martin Swapan Pandey</h4>
+                <p class="text-sm text-stone-600 dark:text-stone-300">
+                  Joint News Editor, <em>The Daily Star</em>
+                </p>
+                <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono text-stone-500 dark:text-stone-400">
+                  <a href="mailto:pandey.swapan@gmail.com" class="hover:text-crimson-600"><i class="fa-regular fa-envelope mr-1"></i>pandey.swapan@gmail.com</a>
+                  <a href="tel:+8801730848581" class="hover:text-crimson-600"><i class="fa-solid fa-phone mr-1"></i>+880 1730-848581</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 bg-paper-100 dark:bg-stone-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+      <div class="font-serif text-sm text-stone-800 dark:text-stone-200">
+        Abir Ferdous Ayon &copy; <span id="year"></span> — Dhaka, Bangladesh
+      </div>
+      <div class="font-mono flex flex-wrap items-center gap-4">
+        <a href="https://www.thedailystar.net/author/abir-ayon" target="_blank" rel="noopener noreferrer" class="hover:text-crimson-600">The Daily Star</a>
+        <span>•</span>
+        <a href="https://linkedin.com/in/abir-ayon-719927390" target="_blank" rel="noopener noreferrer" class="hover:text-crimson-600">LinkedIn</a>
+        <span>•</span>
+        <a href="#top" class="hover:text-crimson-600">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 1. Dark Mode Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const htmlEl = document.documentElement;
+
+    function updateThemeIcon() {
+      if (htmlEl.classList.contains('dark')) {
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      } else {
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+      }
+    }
+
+    // Check saved preference
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlEl.classList.add('dark');
+    }
+    updateThemeIcon();
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      updateThemeIcon();
+    });
+
+    // 2. Mobile Navigation Drawer
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 3. Clipboard Helper + Custom Toast (No alert())
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-3 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-mono shadow-lg flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0';
+      toast.innerHTML = `<i class="fa-solid fa-check-circle text-emerald-400 dark:text-emerald-600"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function copyText(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (err) {
+        showToast('Unable to copy');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 4. All 32 Flourish Visualizations Data & Interactive Stage
+    const flourishIds = [
+      "30259793", "30458230", "30487871", "30933087",
+      "30239171", "30248458", "30261130", "30273312",
+      "30309139", "30309006", "30313543", "30342377",
+      "30343052", "30317896", "30413866", "30449422",
+      "30474955", "30473918", "30486698", "30501075",
+      "30554020", "30568913", "30685733", "30696525",
+      "30762895", "30772688", "30844721", "30854763",
+      "30867726", "30883251", "31137280", "30973443"
+    ];
+
+    let currentChartIndex = 0;
+    let showAllArchive = false;
+
+    const stageIframe = document.getElementById('flourish-stage-iframe');
+    const iframeLoader = document.getElementById('iframe-loader');
+    const activeChartTitle = document.getElementById('active-chart-title');
+    const activeChartExternal = document.getElementById('active-chart-external');
+    const chartCounter = document.getElementById('chart-counter');
+    const featuredBar = document.getElementById('featured-charts-bar');
+    const allChartsGrid = document.getElementById('all-charts-grid');
+
+    stageIframe.addEventListener('load', () => {
+      iframeLoader.classList.add('opacity-0', 'pointer-events-none');
+    });
+
+    function loadFlourishChart(index, scrollToStage = false) {
+      currentChartIndex = index;
+      const id = flourishIds[index];
+      const num = String(index + 1).padStart(2, '0');
+
+      iframeLoader.classList.remove('opacity-0', 'pointer-events-none');
+      stageIframe.src = `https://public.flourish.studio/visualisation/${id}/embed`;
+      activeChartTitle.textContent = `Interactive Visualization #${num} — ID: ${id}`;
+      activeChartExternal.href = `https://public.flourish.studio/visualisation/${id}/`;
+      chartCounter.textContent = `${index + 1} of ${flourishIds.length}`;
+
+      renderFeaturedBar();
+      renderArchiveGrid();
+
+      if (scrollToStage) {
+        document.getElementById('journalism').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderFeaturedBar() {
+      featuredBar.innerHTML = '';
+      // First 8 featured visualizations
+      for (let i = 0; i < 8; i++) {
+        const id = flourishIds[i];
+        const isActive = currentChartIndex === i;
+        const btn = document.createElement('button');
+        btn.className = `px-3 py-2 rounded-xl text-left font-mono text-xs transition-all border ${
+          isActive
+            ? 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 border-stone-900 dark:border-stone-100 font-semibold shadow-sm'
+            : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 border-stone-200 dark:border-stone-700 hover:border-crimson-600'
+        }`;
+        btn.innerHTML = `<div class="text-[10px] opacity-70">Chart #0${i + 1}</div><div class="truncate">${id}</div>`;
+        btn.addEventListener('click', () => loadFlourishChart(i, false));
+        featuredBar.appendChild(btn);
+      }
+    }
+
+    function renderArchiveGrid() {
+      allChartsGrid.innerHTML = '';
+      const limit = showAllArchive ? flourishIds.length : 8;
+
+      for (let i = 0; i < limit; i++) {
+        const id = flourishIds[i];
+        const num = String(i + 1).padStart(2, '0');
+        const isActive = currentChartIndex === i;
+
+        const card = document.createElement('div');
+        card.className = `rounded-xl p-3.5 border transition-all flex items-center justify-between gap-2 ${
+          isActive
+            ? 'bg-crimson-600/5 border-crimson-600 dark:border-red-400'
+            : 'bg-white dark:bg-stone-800/80 border-stone-200 dark:border-stone-700 hover:border-stone-400 dark:hover:border-stone-500'
+        }`;
+
+        card.innerHTML = `
+          <button class="text-left flex-1 min-w-0 group" onclick="loadFlourishChart(${i}, true)">
+            <div class="font-mono text-[11px] text-stone-500 dark:text-stone-400">Visual #${num} • Daily Star</div>
+            <div class="font-mono text-xs font-semibold text-stone-900 dark:text-white group-hover:text-crimson-600 truncate">
+              flourish/${id}
+            </div>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="loadFlourishChart(${i}, true)" title="Preview in Interactive Stage" class="p-2 rounded-lg bg-paper-100 dark:bg-stone-700 text-stone-700 dark:text-stone-200 hover:bg-crimson-600 hover:text-white text-xs transition-colors">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+            <a href="https://public.flourish.studio/visualisation/${id}/" target="_blank" rel="noopener noreferrer" title="Open Full Screen" class="p-2 rounded-lg bg-paper-100 dark:bg-stone-700 text-stone-700 dark:text-stone-200 hover:bg-stone-900 hover:text-white text-xs transition-colors">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        `;
+        allChartsGrid.appendChild(card);
+      }
+    }
+
+    document.getElementById('prev-chart-btn').addEventListener('click', () => {
+      const prev = (currentChartIndex - 1 + flourishIds.length) % flourishIds.length;
+      loadFlourishChart(prev, false);
+    });
+
+    document.getElementById('next-chart-btn').addEventListener('click', () => {
+      const next = (currentChartIndex + 1) % flourishIds.length;
+      loadFlourishChart(next, false);
+    });
+
+    document.getElementById('toggle-archive-btn').addEventListener('click', () => {
+      showAllArchive = !showAllArchive;
+      document.getElementById('toggle-archive-text').textContent = showAllArchive
+        ? 'Collapse Archive (Show Top 8)'
+        : 'Show All 32 Visualizations';
+      renderArchiveGrid();
+    });
+
+    // Initialize Flourish UI
+    renderFeaturedBar();
+    renderArchiveGrid();
+
+    // 5. Creative Works Filter Tabs
+    const filterBtns = document.querySelectorAll('.film-filter-btn');
+    const creativeCards = document.querySelectorAll('.creative-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-film-filter');
+
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-stone-900', 'dark:bg-stone-100', 'text-white', 'dark:text-stone-900');
+          b.classList.add('text-stone-600', 'dark:text-stone-300');
+        });
+        btn.classList.add('bg-stone-900', 'dark:bg-stone-100', 'text-white', 'dark:text-stone-900');
+        btn.classList.remove('text-stone-600', 'dark:text-stone-300');
+
+        creativeCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
